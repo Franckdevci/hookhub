@@ -136,10 +136,13 @@ export default function HookCard({ hook, onEventClick }: HookCardProps) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 transition-all hover:border-gray-900 hover:bg-gray-900 hover:text-white"
+          className="group/link flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 transition-all hover:border-gray-900 hover:bg-gray-900 hover:text-white active:scale-95"
         >
           GitHub
-          <ExternalLink size={11} />
+          <ExternalLink
+            size={11}
+            className="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+          />
         </a>
       </div>
     </div>

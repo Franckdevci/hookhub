@@ -14,8 +14,14 @@ export default function HookGrid({ hooks, onEventClick }: HookGridProps) {
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {hooks.map((hook) => (
-        <HookCard key={hook.id} hook={hook} onEventClick={onEventClick} />
+      {hooks.map((hook, index) => (
+        <div
+          key={hook.id}
+          className="animate-fade-in-up"
+          style={{ animationDelay: `${Math.min(index * 30, 300)}ms` }}
+        >
+          <HookCard hook={hook} onEventClick={onEventClick} />
+        </div>
       ))}
     </div>
   );

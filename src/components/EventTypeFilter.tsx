@@ -23,7 +23,7 @@ export default function EventTypeFilter({ selected, onChange }: EventTypeFilterP
     <div className="flex flex-wrap items-center gap-1.5">
       <button
         onClick={clearAll}
-        className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+        className={`rounded-full border px-3 py-1 text-xs font-medium transition-all active:scale-95 ${
           selected.length === 0
             ? "border-gray-900 bg-gray-900 text-white"
             : "border-gray-200 bg-white text-gray-500 hover:border-gray-300"
@@ -41,7 +41,7 @@ export default function EventTypeFilter({ selected, onChange }: EventTypeFilterP
                 <button
                   key={event}
                   onClick={() => toggle(event)}
-                  className={`rounded-full border px-2.5 py-1 text-xs font-medium transition-all ${
+                  className={`rounded-full border px-2.5 py-1 text-xs font-medium transition-all active:scale-95 ${
                     active
                       ? `${colors.bg} ${colors.text} ${colors.border} ring-1 ring-current`
                       : "border-gray-200 bg-white text-gray-500 hover:border-gray-300 hover:bg-gray-50"
