@@ -16,7 +16,7 @@ export default function LanguageFilter({ selected, onChange }: LanguageFilterPro
         <button
           key={lang || "all"}
           onClick={() => onChange(lang)}
-          className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+          className={`rounded-full border px-3 py-1 text-xs font-medium transition-all active:scale-95 ${
             selected === lang
               ? "border-gray-900 bg-gray-900 text-white"
               : "border-gray-200 bg-white text-gray-500 hover:border-gray-300"

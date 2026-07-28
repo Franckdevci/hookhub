@@ -1,4 +1,4 @@
-import { GitBranch, Terminal, Zap } from "lucide-react";
+import { ArrowRight, GitBranch, Sparkle } from "lucide-react";
 
 interface HeroProps {
   totalHooks: number;
@@ -7,121 +7,92 @@ interface HeroProps {
 export default function Hero({ totalHooks }: HeroProps) {
   return (
     <div className="-mx-4 sm:-mx-6 lg:-mx-8 mb-8">
-      <section className="relative overflow-hidden bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        {/* Dot grid */}
+      <section className="relative overflow-hidden border-b border-cream-dark bg-cream px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+        {/* Soft warm glow, top right */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, #ffffff0a 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
+          className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-clay/20 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-clay/10 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
-            {/* Text column */}
-            <div className="text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-400">
-                <Zap size={11} className="shrink-0" />
-                Community-powered
-              </div>
+        <div className="relative mx-auto max-w-4xl text-center">
+          <div
+            className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-clay/30 bg-white/60 px-3.5 py-1 text-xs font-medium tracking-wide text-clay-dark"
+            style={{ animationDelay: "0ms" }}
+          >
+            <Sparkle size={12} className="shrink-0" />
+            Community-powered
+          </div>
 
-              <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Discover{" "}
-                <span className="bg-gradient-to-r from-orange-400 to-orange-500 bg-clip-text text-transparent">
-                  Claude&nbsp;Code
-                </span>{" "}
-                Hooks
-              </h1>
+          <h1
+            className="animate-fade-in-up mt-7 font-serif text-5xl leading-[1.08] tracking-tight text-ink sm:text-6xl lg:text-7xl"
+            style={{ animationDelay: "80ms" }}
+          >
+            Hooks for the way
+            <br />
+            <span className="italic text-clay-dark">you</span>{" "}
+            use Claude&nbsp;Code
+          </h1>
 
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-gray-400 lg:text-lg">
-                Browse and install community-built hooks for every lifecycle
-                event — add them directly to your{" "}
-                <code className="rounded bg-gray-800 px-1.5 py-0.5 font-mono text-sm text-gray-200">
-                  settings.json
-                </code>
-                .
-              </p>
+          <p
+            className="animate-fade-in-up mx-auto mt-6 max-w-xl text-balance text-lg leading-relaxed text-ink/60"
+            style={{ animationDelay: "150ms" }}
+          >
+            A curated directory of community-built hooks for every lifecycle
+            event — copy one straight into your{" "}
+            <code className="rounded-md bg-ink/5 px-1.5 py-0.5 font-mono text-[0.9em] text-ink/80">
+              settings.json
+            </code>
+            .
+          </p>
 
-              {/* Stats */}
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-8 lg:justify-start">
-                <div>
-                  <p className="text-2xl font-bold text-white">{totalHooks}</p>
-                  <p className="mt-0.5 text-xs text-gray-500">Hooks indexed</p>
-                </div>
-                <div className="hidden h-8 w-px bg-gray-700 sm:block" />
-                <div>
-                  <p className="text-2xl font-bold text-white">30+</p>
-                  <p className="mt-0.5 text-xs text-gray-500">Event types</p>
-                </div>
-                <div className="hidden h-8 w-px bg-gray-700 sm:block" />
-                <div>
-                  <p className="text-2xl font-bold text-white">5</p>
-                  <p className="mt-0.5 text-xs text-gray-500">Languages</p>
-                </div>
-              </div>
+          {/* CTAs */}
+          <div
+            className="animate-fade-in-up mt-9 flex flex-wrap items-center justify-center gap-3"
+            style={{ animationDelay: "210ms" }}
+          >
+            <a
+              href="#hooks"
+              className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/10 active:translate-y-0"
+            >
+              Browse hooks
+              <ArrowRight
+                size={15}
+                className="transition-transform group-hover:translate-x-0.5"
+              />
+            </a>
+            <a
+              href="https://github.com/anthropics/claude-code"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-transparent px-6 py-3 text-sm font-semibold text-ink/70 transition-all hover:-translate-y-0.5 hover:border-ink/30 hover:text-ink active:translate-y-0"
+            >
+              <GitBranch size={15} />
+              Submit a hook
+            </a>
+          </div>
 
-              {/* CTAs */}
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-                <a
-                  href="#hooks"
-                  className="inline-flex items-center gap-2 rounded-lg bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-orange-600"
-                >
-                  <Terminal size={15} />
-                  Browse hooks
-                </a>
-                <a
-                  href="https://github.com/anthropics/claude-code"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-gray-600 px-5 py-2.5 text-sm font-semibold text-gray-300 transition-colors hover:border-gray-400 hover:text-white"
-                >
-                  <GitBranch size={15} />
-                  Submit a Hook
-                </a>
-              </div>
+          {/* Stats */}
+          <div
+            className="animate-fade-in-up mx-auto mt-14 flex max-w-md items-center justify-center gap-6 border-t border-ink/10 pt-8 sm:gap-10"
+            style={{ animationDelay: "270ms" }}
+          >
+            <div>
+              <p className="font-serif text-3xl text-ink">{totalHooks}</p>
+              <p className="mt-1 text-xs text-ink/50">Hooks indexed</p>
             </div>
-
-            {/* Code preview column */}
-            <div className="hidden lg:block">
-              <div className="rounded-2xl border border-gray-700/60 bg-gray-900/80 shadow-2xl ring-1 ring-white/5 backdrop-blur">
-                {/* Traffic lights */}
-                <div className="flex items-center gap-2 border-b border-gray-700/60 px-4 py-3">
-                  <span className="h-3 w-3 rounded-full bg-red-500/70" />
-                  <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
-                  <span className="h-3 w-3 rounded-full bg-green-500/70" />
-                  <span className="ml-auto font-mono text-xs text-gray-500">
-                    ~/.claude/settings.json
-                  </span>
-                </div>
-                <pre className="overflow-x-auto p-5 text-xs font-mono leading-relaxed text-gray-300 sm:text-sm">
-                  <code>{`{
-  "hooks": {
-    "PreToolUse": [{
-      "matcher": "Bash",
-      "hooks": [{
-        "type": "command",
-        "command": "lint-guard.sh"
-      }]
-    }],
-    "PostToolUse": [{
-      "hooks": [{
-        "type": "command",
-        "command": "auto-test.py"
-      }]
-    }],
-    "Stop": [{
-      "hooks": [{
-        "type": "command",
-        "command": "notify.sh"
-      }]
-    }]
-  }
-}`}</code>
-                </pre>
-              </div>
+            <div className="h-8 w-px bg-ink/10" />
+            <div>
+              <p className="font-serif text-3xl text-ink">30+</p>
+              <p className="mt-1 text-xs text-ink/50">Event types</p>
+            </div>
+            <div className="h-8 w-px bg-ink/10" />
+            <div>
+              <p className="font-serif text-3xl text-ink">5</p>
+              <p className="mt-1 text-xs text-ink/50">Languages</p>
             </div>
           </div>
         </div>

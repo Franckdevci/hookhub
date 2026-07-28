@@ -35,26 +35,35 @@ export default function ActiveFilterSummary({
           {state.eventTypes.map((event) => (
             <span
               key={event}
-              className="flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600"
+              className="animate-scale-in flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600"
             >
               {event}
-              <button onClick={() => onRemoveEvent(event)} className="hover:text-gray-900">
+              <button
+                onClick={() => onRemoveEvent(event)}
+                className="transition-transform hover:text-gray-900 active:scale-90"
+              >
                 <X size={11} />
               </button>
             </span>
           ))}
           {state.language && (
-            <span className="flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
+            <span className="animate-scale-in flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
               {state.language}
-              <button onClick={onRemoveLanguage} className="hover:text-gray-900">
+              <button
+                onClick={onRemoveLanguage}
+                className="transition-transform hover:text-gray-900 active:scale-90"
+              >
                 <X size={11} />
               </button>
             </span>
           )}
           {state.source && (
-            <span className="flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
+            <span className="animate-scale-in flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
               {state.source}
-              <button onClick={onRemoveSource} className="hover:text-gray-900">
+              <button
+                onClick={onRemoveSource}
+                className="transition-transform hover:text-gray-900 active:scale-90"
+              >
                 <X size={11} />
               </button>
             </span>
